@@ -32,8 +32,8 @@
         <div class="eyebrow"><span class="dot"></span> macOS arm64 · 0.1.5282</div>
         <h1>把模型<br><em>接成一张牌桌。</em></h1>
         <p class="lede">
-          orcatopes 是一个跑在本机的 AI 网关。一个端点，接上 Claude Code、Codex、
-          Okkotsu 和你已经登录的模型账号。
+          orcatopes 是一个跑在本机的 AI 网关。一个端点，接上 Claude Code、Codex
+          和你已经登录的模型账号。
         </p>
         <div class="actions">
           <a class="button primary" href="#download">
@@ -117,7 +117,7 @@
         <article>
           <span class="num">03</span>
           <h3>Harness 不该被模型绑住</h3>
-          <p>在 Okkotsu 里给 Claude Code 选 Orcatopes 模型，用同一条对话、同一套工具去跑不同的模型。</p>
+          <p>让 Claude Code、Codex 等外壳选用 Orcatopes 提供的模型：同一套工具，换模型不用换外壳。</p>
         </article>
         <article>
           <span class="num">04</span>
@@ -143,7 +143,7 @@
         </li>
         <li>
           <span class="step-num">3</span>
-          <div><h3>打开并连接</h3><p>启动后网关在 <code>127.0.0.1:3425</code>。在 Postareco 里会自动发现；单独使用时，把客户端指向这个地址。</p></div>
+          <div><h3>打开并连接</h3><p>启动后网关在 <code>127.0.0.1:3425</code>。把客户端的 base URL 指向这个地址即可。</p></div>
         </li>
       </ol>
       <div class="callout">
@@ -173,10 +173,6 @@
       <details>
         <summary>为什么没有 Apple 公证？</summary>
         <p>当前是个人构建，使用 ad-hoc 签名。没有 Developer ID 和公证，所以第一次打开会看到 Gatekeeper 提示；按上面的右键打开即可。</p>
-      </details>
-      <details>
-        <summary>它和 Postareco 是什么关系？</summary>
-        <p>Postareco 是客户端；orcatopes 是它背后的本机网关。Postareco 可以自动发现本机网关，也可以把 Okkotsu 的外壳接过来。</p>
       </details>
     </section>
   </main>
