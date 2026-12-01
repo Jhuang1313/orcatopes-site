@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>orcatopes — 本地 AI 网关</title>
+  <meta name="description" content="orcatopes 是一个跑在本机的 AI 网关：一个端点连接 Claude Code、Codex 和你的各种 harness。">
+  <meta name="theme-color" content="#101112">
+  <meta property="og:title" content="orcatopes — 本地 AI 网关">
+  <meta property="og:description" content="一个本地端点，接上 Claude Code、Codex 和你的模型。">
+  <meta property="og:image" content="assets/orcatopes-icon.png">
+  <link rel="icon" href="assets/orcatopes-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="orcatopes 首页">
+      <img src="assets/orcatopes-icon.png" alt="" width="34" height="34">
+      <span>orcatopes</span>
+    </a>
+    <nav>
+      <a href="#features">特点</a>
+      <a href="#install">安装</a>
+      <a href="#faq">常见问题</a>
+      <a class="nav-download" href="#download">下载</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> macOS arm64 · 0.1.5282</div>
+        <h1>把模型<br><em>接成一张牌桌。</em></h1>
+        <p class="lede">
+          orcatopes 是一个跑在本机的 AI 网关。一个端点，接上 Claude Code、Codex、
+          Okkotsu 和你已经登录的模型账号。
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#download">
+            <span>下载 for macOS</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="button ghost" href="#features">看看它能做什么</a>
+        </div>
+        <p class="fine">本地运行 · 不需要把密钥交给第三方 · 兼容旧 Magpie 配置</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="suit s1">♠</div>
+        <div class="suit s2">♥</div>
+        <div class="suit s3">♦</div>
+        <div class="suit s4">♣</div>
+        <img class="app-icon" src="assets/orcatopes-icon.png" alt="">
+        <div class="art-caption">EIGHT OF A KIND</div>
+      </div>
+    </section>
+
+    <section class="strip" aria-label="产品要点">
+      <div><strong>127.0.0.1:3425</strong><span>只有一个本地端点</span></div>
+      <div><strong>Anthropic + OpenAI</strong><span>两种协议，同一张牌桌</span></div>
+      <div><strong>Local-first</strong><span>数据留在你的电脑上</span></div>
+    </section>
+
+    <section id="download" class="download">
+      <div class="section-head">
+        <span class="kicker">Download</span>
+        <h2>把牌发到自己桌上。</h2>
+      </div>
+      <div class="download-grid">
+        <div class="download-card">
+          <div class="download-top">
+            <img src="assets/orcatopes-icon.png" alt="" width="54" height="54">
+            <div>
+              <h3>orcatopes <span>0.1.5282</span></h3>
+              <p>macOS 12+ · Apple silicon · 约 43 MB</p>
+            </div>
+          </div>
+          <a class="button primary wide" href="https://github.com/Jhuang1313/orcatopes-site/releases/download/v0.1.5282-orcatopes.4/orcatopes-0.1.5282-orcatopes.4-macos-arm64.zip">
+            下载 .zip <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="https://github.com/Jhuang1313/orcatopes-site/releases/tag/v0.1.5282-orcatopes.4">查看这个版本的说明 →</a>
+          <div class="checksum">
+            <span>SHA-256</span>
+            <code id="sha">2861f0294a8cb1d3e56321bba1d059ee73838e6aa54064f6b1cb4825f0a1af4a</code>
+            <button type="button" id="copy" aria-label="复制 SHA-256">复制</button>
+          </div>
+        </div>
+        <div class="download-note">
+          <p class="note-title">这是一个本地构建，不是 App Store 应用。</p>
+          <p>
+            当前版本使用 ad-hoc 签名，没有经过 Apple 公证。第一次打开如果被 macOS 拦住：
+            右键 → 打开；或者在终端执行一次：
+          </p>
+          <pre><code>xattr -dr com.apple.quarantine /Applications/orcatopes.app</code></pre>
+          <p class="muted">Windows 版还没有发布。安装包只包含 macOS arm64。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="section-head">
+        <span class="kicker">Why orcatopes</span>
+        <h2>一个网关，接住所有入口。</h2>
+      </div>
+      <div class="feature-grid">
+        <article>
+          <span class="num">01</span>
+          <h3>本机端点</h3>
+          <p>在 <code>127.0.0.1:3425</code> 提供 Anthropic 和 OpenAI 兼容接口。Claude Code、Codex、脚本都能接。</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>账号与额度聚在一处</h3>
+          <p>把已经登录的 Claude、Codex、Cursor、Antigravity 等订阅放到同一个网关后面，按模型路由。</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>Harness 不该被模型绑住</h3>
+          <p>在 Okkotsu 里给 Claude Code 选 Orcatopes 模型，用同一条对话、同一套工具去跑不同的模型。</p>
+        </article>
+        <article>
+          <span class="num">04</span>
+          <h3>旧配置不用重来</h3>
+          <p>兼容 <code>MAGPIE_*</code> 环境变量、<code>/v1/magpie</code> 路径和旧数据目录，迁移不会把手上的东西弄丢。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="section-head">
+        <span class="kicker">Install</span>
+        <h2>三步上桌。</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div><h3>解压</h3><p>把下载的 zip 解压，得到 <code>orcatopes.app</code>。</p></div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div><h3>放进 Applications</h3><p>拖到「应用程序」文件夹，或者：<code>mv orcatopes.app /Applications/</code></p></div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div><h3>打开并连接</h3><p>启动后网关在 <code>127.0.0.1:3425</code>。在 Postareco 里会自动发现；单独使用时，把客户端指向这个地址。</p></div>
+        </li>
+      </ol>
+      <div class="callout">
+        <strong>只想验证一下？</strong>
+        <pre><code>curl http://127.0.0.1:3425/api/hello</code></pre>
+        <p>应该看到 <code>{"name":"orcatopes", ...}</code>。</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>上桌前问自己。</h2>
+      </div>
+      <details open>
+        <summary>orcatopes 会把我的对话发到哪里？</summary>
+        <p>网关只把请求转发给你自己配置的模型提供方。它运行在本机，数据目录也在本机；网站不接收任何对话或密钥。</p>
+      </details>
+      <details>
+        <summary>Windows / Linux 能用吗？</summary>
+        <p>目前只发布了 macOS arm64。Windows 和 Linux 的构建还在整理中；Windows 版需要额外验证 WebView2、托盘和终端集成。</p>
+      </details>
+      <details>
+        <summary>源码在哪里？</summary>
+        <p>这个网站只发布构建产物；应用源码目前是私有的。orcatopes 是 Magpie 的下游发行版，保留原有的 MIT 许可和第三方声明。</p>
+      </details>
+      <details>
+        <summary>为什么没有 Apple 公证？</summary>
+        <p>当前是个人构建，使用 ad-hoc 签名。没有 Developer ID 和公证，所以第一次打开会看到 Gatekeeper 提示；按上面的右键打开即可。</p>
+      </details>
+      <details>
+        <summary>它和 Postareco 是什么关系？</summary>
+        <p>Postareco 是客户端；orcatopes 是它背后的本机网关。Postareco 可以自动发现本机网关，也可以把 Okkotsu 的外壳接过来。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">
+      <img src="assets/orcatopes-icon.png" alt="" width="26" height="26">
+      <span>orcatopes</span>
+    </div>
+    <p>A downstream distribution of Magpie · MIT</p>
+    <p class="footer-links">
+      <a href="https://github.com/Jhuang1313/orcatopes-site/releases">Releases</a>
+      <a href="#download">Download</a>
+    </p>
+  </footer>
+
+  <script>
+    const copy = document.getElementById('copy')
+    const sha = document.getElementById('sha')
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(sha.textContent.trim())
+        copy.textContent = '已复制'
+        setTimeout(() => (copy.textContent = '复制'), 1500)
+      } catch {
+        copy.textContent = '选中复制'
+      }
+    })
+  </script>
+</body>
+</html>
