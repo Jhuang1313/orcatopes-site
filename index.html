@@ -29,7 +29,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span> macOS arm64 · 0.1.5282</div>
+        <div class="eyebrow"><span class="dot"></span> macOS arm64 · Windows x64 / ARM64 · 0.1.7596</div>
         <h1>把模型<br><em>接成一张牌桌。</em></h1>
         <p class="lede">
           orcatopes 是一个跑在本机的 AI 网关。一个端点，接上 Claude Code、Codex
@@ -37,7 +37,7 @@
         </p>
         <div class="actions">
           <a class="button primary" href="#download">
-            <span>下载 for macOS</span>
+            <span>下载 orcatopes</span>
             <span class="arrow" aria-hidden="true">↓</span>
           </a>
           <a class="button ghost" href="#features">看看它能做什么</a>
@@ -72,28 +72,48 @@
           <div class="download-top">
             <img src="assets/orcatopes-icon.png" alt="" width="54" height="54">
             <div>
-              <h3>orcatopes <span>0.1.5282</span></h3>
-              <p>macOS 12+ · Apple silicon · 约 43 MB</p>
+              <h3>orcatopes <span>0.1.7596</span></h3>
+              <p>macOS 12+ (Apple silicon) · Windows 10/11 (x64 / ARM64)</p>
             </div>
           </div>
-          <a class="button primary wide" href="https://github.com/Jhuang1313/orcatopes-site/releases/download/v0.1.5282-orcatopes.5/orcatopes-0.1.5282-orcatopes.4-macos-arm64.zip">
-            下载 .zip <span class="arrow" aria-hidden="true">↓</span>
+          <a class="button primary wide" href="https://github.com/Jhuang1313/orcatopes-site/releases/download/v0.1.7596-orcatopes.6/orcatopes-0.1.7596-orcatopes.6-macos-arm64.zip">
+            下载 macOS arm64 (.zip · 56 MB) <span class="arrow" aria-hidden="true">↓</span>
           </a>
-          <a class="text-link" href="https://github.com/Jhuang1313/orcatopes-site/releases/tag/v0.1.5282-orcatopes.5">查看这个版本的说明 →</a>
+          <div class="win-actions">
+            <a class="button ghost" href="https://github.com/Jhuang1313/orcatopes-site/releases/download/v0.1.7596-orcatopes.6/orcatopes-0.1.7596-orcatopes.6-windows-amd64.zip">
+              Windows x64 (.zip · 56 MB) ↓
+            </a>
+            <a class="button ghost" href="https://github.com/Jhuang1313/orcatopes-site/releases/download/v0.1.7596-orcatopes.6/orcatopes-0.1.7596-orcatopes.6-windows-arm64.zip">
+              Windows ARM64 (.zip · 51 MB) ↓
+            </a>
+          </div>
+          <a class="text-link" href="https://github.com/Jhuang1313/orcatopes-site/releases/tag/v0.1.7596-orcatopes.6">查看这个版本的说明 →</a>
           <div class="checksum">
-            <span>SHA-256</span>
-            <code id="sha">797d448394033c8377d8e98d7af6c427ace106c2a1cb8479bf19bbee34c28f2b</code>
-            <button type="button" id="copy" aria-label="复制 SHA-256">复制</button>
+            <span>macOS</span>
+            <code>f100a18686c78d1d10b58bd25d1b0370823e515e3865e6b3446e75ae30e408af</code>
+            <button type="button" class="copy-sha" aria-label="复制 macOS SHA-256">复制</button>
+          </div>
+          <div class="checksum">
+            <span>Win x64</span>
+            <code>5923212a31f4b497504bbff01bb3caca1874228b7e17c38506686305829cf8e0</code>
+            <button type="button" class="copy-sha" aria-label="复制 Windows x64 SHA-256">复制</button>
+          </div>
+          <div class="checksum">
+            <span>Win ARM64</span>
+            <code>e0dcb23b5b2bc790727c7991ec4a70a18500b4826b9b9f073e5ea8b5186ed8d8</code>
+            <button type="button" class="copy-sha" aria-label="复制 Windows ARM64 SHA-256">复制</button>
           </div>
         </div>
         <div class="download-note">
-          <p class="note-title">这是一个本地构建，不是 App Store 应用。</p>
+          <p class="note-title">这是一个本地构建，不是应用商店分发包。</p>
           <p>
-            当前版本使用 ad-hoc 签名，没有经过 Apple 公证。第一次打开如果被 macOS 拦住：
-            右键 → 打开；或者在终端执行一次：
+            <strong>macOS</strong>：当前使用 ad-hoc 签名，未经过 Apple 公证。第一次打开如被拦截，右键 → 打开，或在终端执行一次：
           </p>
           <pre><code>xattr -dr com.apple.quarantine /Applications/orcatopes.app</code></pre>
-          <p class="muted">Windows 版还没有发布。安装包只包含 macOS arm64。</p>
+          <p>
+            <strong>Windows</strong>：解压后直接运行 <code>orcatopes-windows-*.exe</code>（需系统已安装 WebView2，Win11 自带）。未做代码签名，SmartScreen 提示时点「更多信息 → 仍要运行」。
+          </p>
+          <p class="muted">Windows 版为交叉编译构建，尚未在 Windows 实机逐项验证。</p>
         </div>
       </div>
     </section>
@@ -135,11 +155,11 @@
       <ol class="steps">
         <li>
           <span class="step-num">1</span>
-          <div><h3>解压</h3><p>把下载的 zip 解压，得到 <code>orcatopes.app</code>。</p></div>
+          <div><h3>解压</h3><p>macOS 解压得到 <code>orcatopes.app</code>；Windows 解压得到 <code>orcatopes-windows-*.exe</code>。</p></div>
         </li>
         <li>
           <span class="step-num">2</span>
-          <div><h3>放进 Applications</h3><p>拖到「应用程序」文件夹，或者：<code>mv orcatopes.app /Applications/</code></p></div>
+          <div><h3>放置应用</h3><p>macOS 拖进「应用程序」文件夹（<code>mv orcatopes.app /Applications/</code>）；Windows 放到任意常驻文件夹直接运行即可。</p></div>
         </li>
         <li>
           <span class="step-num">3</span>
@@ -164,7 +184,7 @@
       </details>
       <details>
         <summary>Windows / Linux 能用吗？</summary>
-        <p>目前只发布了 macOS arm64。Windows 和 Linux 的构建还在整理中；Windows 版需要额外验证 WebView2、托盘和终端集成。</p>
+        <p>已提供 macOS arm64 和 Windows（x64 / ARM64）下载包。Windows 版为交叉编译构建，内置 ConPTY 与 WebView2 支持，建议在 Windows 10/11 上试运行；Linux 构建尚未发布。</p>
       </details>
       <details>
         <summary>源码在哪里？</summary>
@@ -190,16 +210,18 @@
   </footer>
 
   <script>
-    const copy = document.getElementById('copy')
-    const sha = document.getElementById('sha')
-    copy?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(sha.textContent.trim())
-        copy.textContent = '已复制'
-        setTimeout(() => (copy.textContent = '复制'), 1500)
-      } catch {
-        copy.textContent = '选中复制'
-      }
+    document.querySelectorAll('.copy-sha').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.parentElement?.querySelector('code')
+        if (!code) return
+        try {
+          await navigator.clipboard.writeText(code.textContent.trim())
+          btn.textContent = '已复制'
+          setTimeout(() => (btn.textContent = '复制'), 1500)
+        } catch {
+          btn.textContent = '选中复制'
+        }
+      })
     })
   </script>
 </body>
